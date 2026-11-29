@@ -33,11 +33,15 @@ python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Linux:
 ```
 Deployment on Linux (systemd, Tailscale funnel):
 ```
-sudo server/deploy/install.sh                       # -> /opt/ele-app, services ele-server + ele-exposure
+sudo server/deploy/install.sh                       # -> /opt/ele-app/server, services ele-server + ele-exposure
 sudo /opt/ele-app/server/deploy/exposure.sh funnel  # public HTTPS https://<host>.<tailnet>.ts.net
 sudo /opt/ele-app/server/deploy/exposure.sh serve   # tailnet only
 sudo /opt/ele-app/server/deploy/exposure.sh direct  # plain 0.0.0.0:8420 for a normal DNS name / reverse proxy
 ```
+`install.sh` only uses paths relative to the server folder, so it also runs from a standalone checkout of
+ele-app-server (`sudo ./deploy/install.sh`, any folder name). `ELE_DEST=/some/dir` installs elsewhere; the systemd
+units are templates (`@SERVER_DIR@`) filled in with that folder. Updating keeps `data/`, `.venv`, `.env` and the
+local `config.json` (new keys are merged in).
 
 ## App
 Flutter SDK: `C:\src\flutter\bin` (add to PATH). Then:
