@@ -22,7 +22,7 @@ Development:
 ```
 cd server
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Linux: .venv/bin/pip
-.venv/Scripts/python -m app          # http://127.0.0.1:8420, API docs at /docs
+.venv/Scripts/python -m src          # http://127.0.0.1:8420, API docs at /docs
 .venv/Scripts/python -m pytest tests
 ```
 Deployment on Linux (systemd, Tailscale funnel):
@@ -43,9 +43,9 @@ cd app
 The server URL and client key can also be changed in the app under Settings.
 
 ## Adding things
-- New tool: a server router + an entry in `server/app/tools.py` and `config.json -> tools.enabled`; a page +
+- New tool: a server router + an entry in `server/src/tools.py` and `config.json -> tools.enabled`; a page +
   `ToolDef` in `app/lib/tools/registry.dart` and its id in `app/assets/config.json -> home_layout`.
-- New document database: one `DocumentType` (with a parser) registered in `server/app/documents/types.py`. The browser,
+- New document database: one `DocumentType` (with a parser) registered in `server/src/documents/types.py`. The browser,
   upload, viewer, tags, versions and indexing are generic, so the client only needs a `DocBrowserPage(typeId: ...)` tool entry.
-- New component data source: a class in `server/app/components/sources.py`, added to `SOURCES`.
-- Agent use: `from app.agents import Agent` with a profile from `config.json -> agents.profiles`.
+- New component data source: a class in `server/src/components/sources.py`, added to `SOURCES`.
+- Agent use: `from src.agents import Agent` with a profile from `config.json -> agents.profiles`.

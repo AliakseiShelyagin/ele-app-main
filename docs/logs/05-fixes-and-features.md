@@ -17,7 +17,7 @@ Date: 2026-11-29
 - Button with a tree icon (`param_tree.svg`) next to the search field of the component index.
 - "Type" card (coloured header, single choice), then one card per parameter: header with a text field for a typed value,
   and a multiple-choice list with counts. Parameters without values are hidden unless in use.
-- `POST /api/components/parametric {type, selected, text, items}` (`server/app/components/parametric.py`): faceted
+- `POST /api/components/parametric {type, selected, text, items}` (`server/src/components/parametric.py`): faceted
   search over `components.params`. Every list contains only values that exist with the *other* filters applied. A filter
   is the union of the ticked values and the typed text (substring; spaces, case, µ/u, Ω/ohm, ± ignored). Values are
   sorted numerically with SI prefixes and fractions (1/8W).
@@ -27,7 +27,7 @@ Date: 2026-11-29
 
 ## Live component lookup for the scanner
 - When a scan finds nothing in the index (no exact match and no hit ≥ `scanner.found_min_score` 90), the scanned codes
-  go to `POST /api/components/lookup` (`server/app/components/live.py`):
+  go to `POST /api/components/lookup` (`server/src/components/live.py`):
   1. fast step: rank the codes (longer first, codes without letters last), strip distributor decorations ("595-",
      "-ND"), drop lot/date/quantity fields and URLs. A heuristic always runs; when agents are available, the new
      `part_detector` profile (gemini flash lite, 12 s timeout, no retries; prompt in `agents.prompts.part_detector`)

@@ -9,7 +9,7 @@ core/   config.dart              assets/config.json + --dart-define credentials
         app_state.dart           theme, connection, super user (ping every 30 s keeps elevation alive)
         models.dart
 widgets/ common.dart (SvgIcon, back-button AppBar, dialogs), tag_input.dart, file_select.dart
-tools/  registry.dart            client tool registry (ids match server/app/tools.py)
+tools/  registry.dart            client tool registry (ids match server/src/tools.py)
         documents/               generic browser / upload / viewer, used by BOM storage + Purchase lists
         scanner/                 scanner page + scan_logic.dart (queue, proposal rules)
         components/              component window, index viewer
@@ -37,7 +37,7 @@ assets/icons/*.svg              30 one-colour line icons (generated, 24x24)
   the extractor, decoding all 4 label photos, the handshake, BOM versions/browse/filter/edit/delete,
   purchase upload, indexing, links, search scoring, tags, super user (config edit, secret guard, logs, jobs, idle drop).
 - App: `flutter analyze` is clean, the `flutter test` scan logic tests pass, and `flutter build web --release` succeeds.
-- End to end: the real server (`python -m app`, background worker running) and the web build ran in headless
+- End to end: the real server (`python -m src`, background worker running) and the web build ran in headless
   Chrome. Seeded with bom1.xlsx + bom3.xml (two versions of one BOM) and Faktura1.pdf. Checked visually:
   home (light + dark, mobile + wide), BOM browser, upload window, BOM view with the component column, component
   index side-by-side, PC scanner (drop zone + Select file / Use camera), mobile text search → sliding component

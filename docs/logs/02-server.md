@@ -3,25 +3,25 @@
 ## Layout (`server/`)
 ```
 config.json                 all tunables / magic values (no secrets)
-app/settings.py             config.json + secrets from env/.env
-app/auth.py                 handshake, sessions, super user
-app/db.py                   SQLite schema
-app/jobs.py                 background queue + worker thread
-app/tags.py                 tags API (project / pcb / version / purchase)
-app/documents/              modular document DB
+src/settings.py             config.json + secrets from env/.env
+src/auth.py                 handshake, sessions, super user
+src/db.py                   SQLite schema
+src/jobs.py                 background queue + worker thread
+src/tags.py                 tags API (project / pcb / version / purchase)
+src/documents/              modular document DB
     types.py                registry: one DocumentType per tool (bom, purchase) -> add new ones here
     service.py, router.py   generic storage, versions, browse/filter/sort, view, edit, delete
     parsers/bom_parser.py   xls/xlsx/csv/txt/xml -> grid -> header detection by synonyms
     parsers/purchase_parser.py  PDF, keyword/coordinate based
-app/components/             component index
+src/components/             component index
     extract.py              deterministic classification + parameter regexes
     sources.py              Mouser / DigiKey official APIs (optional)
     indexer.py              job handlers: data prep -> sources -> agents -> store, image <= 200 px
     search.py               scored search (scanner + text)
-app/agents/__init__.py      universal OpenRouter agent module (profiles in config.json)
-app/scanner/decode.py       zxingcpp pipeline + ECIA label parsing + filters
-app/admin.py                super user: config, logs, jobs, status
-app/tools.py                tool registry (server side)
+src/agents/__init__.py      universal OpenRouter agent module (profiles in config.json)
+src/scanner/decode.py       zxingcpp pipeline + ECIA label parsing + filters
+src/admin.py                super user: config, logs, jobs, status
+src/tools.py                tool registry (server side)
 deploy/                     systemd units, install.sh, exposure.sh
 tests/                      pytest (19 tests, isolated temp config)
 ```
