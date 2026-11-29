@@ -64,3 +64,15 @@ Notes:
   nothing like that is set up.
 - the release commit is only in `release/`; `app/pubspec.yaml` (new version) and the submodule pointer in the
   main repo are left for you to commit.
+
+### Releases, changed after review
+`release/` is no longer a repository: the main repo (public) holds the releases. `release/` is in `.gitignore`
+again, its `.git` was removed (the builds stay), and the submodule entry is gone from `.gitmodules`.
+`build.sh --release` now:
+1. refuses when `app/` has uncommitted changes other than `pubspec.yaml` (`--allow-dirty` to build anyway);
+2. bumps the version and builds into `release/` (a failed build restores the version, nothing is committed);
+3. commits `pubspec.yaml` in `app/` as `v<version>`, then commits only the `app` pointer in the main repo as
+   `v<version>` (other changes there are not included) and adds the annotated tag `v<version>`.
+Tested in a throwaway main repo + app submodule with a fake flutter: dirty refusal, failed build, minor bump
+(1.0.0+4 -> 1.1.0+5), `--version 2.0.0`, and an existing tag.
+

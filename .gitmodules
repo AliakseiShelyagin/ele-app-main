@@ -4,6 +4,3 @@
 [submodule "server"]
 	path = server
 	url = ../ele-app-server.git
-[submodule "release"]
-	path = release
-	url = ../ele-app-release.git

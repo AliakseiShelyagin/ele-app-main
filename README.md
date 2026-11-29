@@ -6,7 +6,7 @@ background, and a barcode component scanner. Flutter client (Android / iOS / web
 ```
 app/      Flutter client                                   (submodule ele-app)
 server/   FastAPI server (SQLite, background indexer, zxingcpp decoding)   (submodule ele-app-server)
-release/  built packages, one commit + tag per version     (submodule ele-app-release)
+release/  built packages (not in git; attached to the GitHub release of each tag)
 docs/plan/   requirements      docs/logs/   implementation logs and decisions
 ```
 
@@ -48,10 +48,12 @@ cd app
 ./build.sh --release [apk,windows,linux] [--version 1.2.0]   # a release
 ```
 `--release` sets the version in `app/pubspec.yaml` (`--version`, or else the minor version +1: 0.1.3 -> 0.2.0; the
-build number always +1). Then it builds the platforms (default: apk + this host's desktop, on Windows also linux
-when WSL has Flutter in `~/flutter`) into `release/`, and commits them there as `v<version>` with a tag. Nothing is
-pushed: afterwards commit `pubspec.yaml` in `app/` and the `release` pointer in the main repo, and push
-`release/` with `git push --follow-tags`. When a build fails, the old version is put back and nothing is committed.
+build number always +1). `app/` must be committed first (except `pubspec.yaml`), so the tag matches what was built;
+`--allow-dirty` skips that check. Then it builds the platforms (default: apk + this host's desktop, on Windows also
+linux when WSL has Flutter in `~/flutter`) into `release/` (ignored by git), commits the version bump in `app/` and
+the new `app` pointer in the main repo as `v<version>`, and tags that commit `v<version>` (annotated). Nothing is
+pushed: `git -C app push`, then `git push --follow-tags`, and attach the files from `release/` to the GitHub release
+of the tag. When a build fails, the old version is put back and nothing is committed.
 
 Release files: `ele-app-v<version>.apk`, `…-windows-x64.zip`, `…-linux-x64.tar.gz`, `…-web.zip`. On Windows
 `build.ps1` builds apk / windows / web the same way, and `build.ps1 --release …` runs `build.sh` with Git's bash.
