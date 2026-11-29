@@ -69,10 +69,14 @@ Release files: `ele-app-v<version>.apk`, `…-windows-x64.zip`, `…-linux-x64.t
 The Linux build on Windows runs in WSL (`app/tool/build_linux_wsl.sh`, on a copy in `~/ele-build/app`; WSL needs
 Flutter and `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev rsync`).
 
-The app icon comes from `app/assets/icon/*.svg` (full icon, Android adaptive foreground and background;
-other designs in `versions/`, the current one is `versions/app_icon_v04.svg`): render
-each to PNG at 1024 px, make `app_icon_256.png` (Linux window icon), and run `dart run flutter_launcher_icons`
-in `app/`. The server URL and client key can also be changed in the app under Settings.
+The app icon comes from `app/assets/icon/*.svg`: the full icon, the Android adaptive foreground and
+background, and `app_icon_small.svg` (the chip shape itself, dark, with a white rocket) for sizes up to 64 px. The current design
+is `versions/app_icon_v13.svg` / `app_icon_v13_small.svg` (older designs are in `versions/`). After changing an
+SVG run `python tool/icons.py` in `app/` (needs Pillow and Chrome, `--chrome` / `--dart` if they are not found).
+It renders the SVGs, runs `dart run flutter_launcher_icons`, then puts the small design into every icon file of
+at most 64 px and builds the Windows `.ico` with sizes from 16 to 256 px.
+
+The server URL and client key can also be changed in the app under Settings.
 
 ## Adding things
 - New tool: a server router + an entry in `server/src/tools.py` and `config.json -> tools.enabled`; a page +

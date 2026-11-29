@@ -30,3 +30,39 @@ nothing reads them.
   - the BOM table shows the right-hand shadow;
   - the home page scrolls in a 360 px high window;
   - dark mode.
+
+## Icon: orbit arc
+`versions/app_icon_v11.svg`: v04 plus an orbit arc like
+`versions/example.png`, no stars. The arc is a crescent (tapered at both ends, 18 px at the widest) cut out of
+the chip, part of a circle centred on the rocket axis that crosses it about a third of the way from the nose and
+bulges towards the nose; a 14 px gap around the rocket makes the rocket sit in front of it. PNGs re-rendered
+(`app_icon`, `app_icon_foreground`, `app_icon_256`) and the platform icons regenerated with
+`dart run flutter_launcher_icons`.
+
+After review, `versions/app_icon_v12.svg` (now `app_icon.svg` and `app_icon_foreground.svg`):
+- the arc is off-centre: its circle's centre is beside the rocket axis, so it runs nearly level on the left,
+  crosses the upper part of the rocket at a slant and curves down on the right, like the example. Its ends are
+  where it would leave the chip (inset 48 px);
+- the rocket is one outline whose fins end in separate points, with a notch on each side of a short nozzle
+  (`/|\` instead of `/\`).
+
+## Icon v13: bigger chip, small-size design
+- `versions/app_icon_v13.svg` (= `app_icon.svg`): v12 with the chip, pins, rocket and arc 1.2x bigger. The
+  Android adaptive foreground (`app_icon_foreground.svg`) uses 1.1x: Android insets it by 16 % and a circular
+  launcher mask would cut off the outer pins at 1.2x.
+- `versions/app_icon_v13_small.svg` (= `app_icon_small.svg`): the inverted design for small sizes. The icon has
+  the shape of the main icon's chip, scaled so that the pins reach the icon edges, with a transparent background
+  (not a rounded square): a dark blue body with the same corner ratio, slightly lighter blue pins (`#272C48`, so the
+  outline also shows on dark taskbars) and a white rocket and orbit arc (thicker; a dark gap around the rocket).
+  A light-blue glow (`#AEB8FF`, the outline widened by 7 px, blurred by 14 px, 70 % opacity) runs along the chip
+  outline so it shows on dark backgrounds; the chip is drawn at 900 of 1024 px to leave room for it.
+  iOS icons may not be transparent, so there the small design sits on `#10121F` (the glow keeps the outline visible).
+- `app/tool/icons.py` applies them by size:
+  1. renders the SVGs (headless Chrome) and makes `app_icon_256.png`;
+  2. runs `flutter_launcher_icons`;
+  3. replaces every generated icon of at most 64 px with the small design: Android mdpi 48, iOS 20-60 (no
+     alpha, on `#10121F`), macOS 16/32/64, the web favicon;
+  4. rebuilds `windows/runner/resources/app_icon.ico`. It had only 256 px; it now has 16, 20, 24, 32, 40, 48 and
+     64 px from the small design, plus 128 and 256 px from the full one.
+
+  The adaptive layers keep the full design.
