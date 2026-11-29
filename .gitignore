@@ -5,4 +5,6 @@
 # personal Claude Code settings (the shared .claude/settings.json is committed)
 .claude/settings.local.json
 
-# app/ and server/ are submodules with their own .gitignore
+# app/, server/ and release/ are submodules with their own .gitignore
+
+# release/ is a submodule (ele-app-release): app/build.sh --release commits the builds there

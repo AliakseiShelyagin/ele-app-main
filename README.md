@@ -4,8 +4,9 @@ Toolkit for the electrical-engineering workshop: BOM storage, purchase lists, a 
 background, and a barcode component scanner. Flutter client (Android / iOS / web / desktop) + Python server.
 
 ```
-app/      Flutter client
-server/   FastAPI server (SQLite, background indexer, zxingcpp decoding)
+app/      Flutter client                                   (submodule ele-app)
+server/   FastAPI server (SQLite, background indexer, zxingcpp decoding)   (submodule ele-app-server)
+release/  built packages, one commit + tag per version     (submodule ele-app-release)
 docs/plan/   requirements      docs/logs/   implementation logs and decisions
 ```
 
@@ -43,9 +44,24 @@ Flutter SDK: `C:\src\flutter\bin` (add to PATH). Then:
 ```
 cd app
 ./build.sh run                 # flutter run with key + URL from app/.env
-./build.sh web | apk | ios | windows | linux | macos
+./build.sh web | apk | ios | windows | linux | macos   # one build, copied into ../release (no commit)
+./build.sh --release [apk,windows,linux] [--version 1.2.0]   # a release
 ```
-The server URL and client key can also be changed in the app under Settings.
+`--release` sets the version in `app/pubspec.yaml` (`--version`, or else the minor version +1: 0.1.3 -> 0.2.0; the
+build number always +1). Then it builds the platforms (default: apk + this host's desktop, on Windows also linux
+when WSL has Flutter in `~/flutter`) into `release/`, and commits them there as `v<version>` with a tag. Nothing is
+pushed: afterwards commit `pubspec.yaml` in `app/` and the `release` pointer in the main repo, and push
+`release/` with `git push --follow-tags`. When a build fails, the old version is put back and nothing is committed.
+
+Release files: `ele-app-v<version>.apk`, `…-windows-x64.zip`, `…-linux-x64.tar.gz`, `…-web.zip`. On Windows
+`build.ps1` builds apk / windows / web the same way, and `build.ps1 --release …` runs `build.sh` with Git's bash.
+The Linux build on Windows runs in WSL (`app/tool/build_linux_wsl.sh`, on a copy in `~/ele-build/app`; WSL needs
+Flutter and `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev rsync`).
+
+The app icon comes from `app/assets/icon/*.svg` (full icon, Android adaptive foreground and background;
+other designs in `versions/`, the current one is `versions/app_icon_v04.svg`): render
+each to PNG at 1024 px, make `app_icon_256.png` (Linux window icon), and run `dart run flutter_launcher_icons`
+in `app/`. The server URL and client key can also be changed in the app under Settings.
 
 ## Adding things
 - New tool: a server router + an entry in `server/src/tools.py` and `config.json -> tools.enabled`; a page +
