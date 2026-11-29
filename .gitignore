@@ -1,4 +1,4 @@
-# secrets (see env.example); never committed
+# secrets; app/ and server/ have their own .env (templates: <dir>/env.example)
 .env
 .env.*
 

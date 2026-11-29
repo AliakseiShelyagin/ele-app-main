@@ -7,15 +7,20 @@ background, and a barcode component scanner. Flutter client (Android / iOS / web
 app/      Flutter client
 server/   FastAPI server (SQLite, background indexer, zxingcpp decoding)
 docs/plan/   requirements      docs/logs/   implementation logs and decisions
-env.example  template for .env (secrets; never committed)
 ```
 
 ## Secrets
-Create `.env` in the repository root from `env.example`:
-`ELE_CLIENT_KEY` (handshake key shared by the server and the app), `ELE_SUPERUSER_PASSWORD_HASH` (sha256 hex of the
-super-user password: `python -c "import hashlib,getpass; print(hashlib.sha256(getpass.getpass().encode()).hexdigest())"`), `ELE_SERVER_URL`
-(compiled into the app as the default), `OPENROUTER_TOKEN` and, optionally, `MOUSER_API_KEY`,
-`DIGIKEY_CLIENT_ID` / `DIGIKEY_CLIENT_SECRET`. All other settings are in `server/config.json` and `app/assets/config.json`.
+The server and the app each have their own `.env` (never committed), made from the template next to it:
+
+- `server/.env` from `server/env.example`:
+  - `ELE_CLIENT_KEY`: the handshake key shared with the app.
+  - `ELE_SUPERUSER_PASSWORD_HASH`: sha256 hex of the super-user password:
+    `python -c "import hashlib,getpass; print(hashlib.sha256(getpass.getpass().encode()).hexdigest())"`
+  - `OPENROUTER_TOKEN`, and optionally `MOUSER_API_KEY`, `DIGIKEY_CLIENT_ID` / `DIGIKEY_CLIENT_SECRET`.
+- `app/.env` from `app/env.example`: the same `ELE_CLIENT_KEY`, and `ELE_SERVER_URL` (the default server). Both
+  are compiled in by `build.sh` / `build.ps1` and can be changed in the app's Settings.
+
+All other settings are in `server/config.json` and `app/assets/config.json`.
 
 ## Server
 Development:
@@ -37,7 +42,7 @@ sudo /opt/ele-app/server/deploy/exposure.sh direct  # plain 0.0.0.0:8420 for a n
 Flutter SDK: `C:\src\flutter\bin` (add to PATH). Then:
 ```
 cd app
-./build.sh run                 # flutter run with key + URL from ../.env
+./build.sh run                 # flutter run with key + URL from app/.env
 ./build.sh web | apk | ios | windows | linux | macos
 ```
 The server URL and client key can also be changed in the app under Settings.

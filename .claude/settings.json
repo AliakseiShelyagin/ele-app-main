@@ -6,6 +6,7 @@
       "Read(./.env.*)",
       "Read(**/.env)",
       "Read(**/.env.*)",
+      "Read(!.env.example)",
 
       "Read(**/*.pem)",
       "Read(**/*.key)",
@@ -37,6 +38,9 @@
         "**/id_ed25519",
         "**/secrets/**",
         "**/credentials/**"
+      ],
+      "allowRead": [
+        "**/.env.example"
       ]
     }
   }
