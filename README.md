@@ -40,8 +40,10 @@ sudo /opt/ele-app/server/deploy/exposure.sh direct  # plain 0.0.0.0:8420 for a n
 ```
 `install.sh` only uses paths relative to the server folder, so it also runs from a standalone checkout of
 ele-app-server (`sudo ./deploy/install.sh`, any folder name). `ELE_DEST=/some/dir` installs elsewhere; the systemd
-units are templates (`@SERVER_DIR@`) filled in with that folder. Updating keeps `data/`, `.venv`, `.env` and the
-local `config.json` (new keys are merged in).
+units are templates (`@SERVER_DIR@`) filled in with that folder. Updating keeps `data/`, `.venv` and the local
+`config.json` (new keys are merged in). The secrets come from the `.env` next to `config.json` in the checkout: it
+is copied to the install folder (a different installed one is kept as `.env.bak`); without it the installed `.env`
+stays, or `env.example` is used on a first install.
 
 ## App
 Flutter SDK: `C:\src\flutter\bin` (add to PATH). Then:
