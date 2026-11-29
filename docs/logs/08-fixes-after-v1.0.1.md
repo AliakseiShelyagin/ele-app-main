@@ -30,3 +30,18 @@ nothing reads them.
   - the BOM table shows the right-hand shadow;
   - the home page scrolls in a 360 px high window;
   - dark mode.
+
+## Icon: orbit arc
+`versions/app_icon_v11.svg`: v04 plus an orbit arc like
+`versions/example.png`, no stars. The arc is a crescent (tapered at both ends, 18 px at the widest) cut out of
+the chip, part of a circle centred on the rocket axis that crosses it about a third of the way from the nose and
+bulges towards the nose; a 14 px gap around the rocket makes the rocket sit in front of it. PNGs re-rendered
+(`app_icon`, `app_icon_foreground`, `app_icon_256`) and the platform icons regenerated with
+`dart run flutter_launcher_icons`.
+
+After review, `versions/app_icon_v12.svg` (now `app_icon.svg` and `app_icon_foreground.svg`):
+- the arc is off-centre: its circle's centre is beside the rocket axis, so it runs nearly level on the left,
+  crosses the upper part of the rocket at a slant and curves down on the right, like the example. Its ends are
+  where it would leave the chip (inset 48 px);
+- the rocket is one outline whose fins end in separate points, with a notch on each side of a short nozzle
+  (`/|\` instead of `/\`).

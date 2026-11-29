@@ -70,7 +70,7 @@ The Linux build on Windows runs in WSL (`app/tool/build_linux_wsl.sh`, on a copy
 Flutter and `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev rsync`).
 
 The app icon comes from `app/assets/icon/*.svg` (full icon, Android adaptive foreground and background;
-other designs in `versions/`, the current one is `versions/app_icon_v04.svg`): render
+other designs in `versions/`, the current one is `versions/app_icon_v12.svg`: chip, rocket with notched fins, orbit arc): render
 each to PNG at 1024 px, make `app_icon_256.png` (Linux window icon), and run `dart run flutter_launcher_icons`
 in `app/`. The server URL and client key can also be changed in the app under Settings.
 
