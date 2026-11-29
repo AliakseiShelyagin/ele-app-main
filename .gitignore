@@ -1,0 +1,8 @@
+# secrets (see env.example); never committed
+.env
+.env.*
+
+# personal Claude Code settings (the shared .claude/settings.json is committed)
+.claude/settings.local.json
+
+# app/ and server/ are submodules with their own .gitignore

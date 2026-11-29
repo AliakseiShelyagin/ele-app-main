@@ -1,0 +1,6 @@
+[submodule "app"]
+	path = app
+	url = ../ele-app.git
+[submodule "server"]
+	path = server
+	url = ../ele-app-server.git

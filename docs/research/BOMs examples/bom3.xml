@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="bom3.xsl"?>
+<!DOCTYPE GRID[
+  <!ELEMENT GRID (BANDS, COLUMNS, ROWS*)>
+  <!ATTLIST GRID ExportVersion CDATA #REQUIRED>
+  <!ELEMENT BANDS (BAND*)>
+  <!ELEMENT BAND EMPTY>
+  <!ATTLIST BAND Index CDATA #REQUIRED>
+  <!ATTLIST BAND Caption CDATA #IMPLIED>
+  <!ELEMENT COLUMNS (COLUMN*)>
+  <!ELEMENT COLUMN EMPTY>
+  <!ATTLIST COLUMN Name CDATA #REQUIRED>
+  <!ATTLIST COLUMN Caption CDATA #IMPLIED>
+  <!ATTLIST COLUMN Index CDATA #REQUIRED>
+  <!ATTLIST COLUMN BandIndex CDATA #REQUIRED>
+  <!ATTLIST COLUMN RowIndex CDATA #REQUIRED>
+  <!ATTLIST COLUMN ColIndex CDATA #REQUIRED>
+  <!ATTLIST COLUMN Width CDATA #IMPLIED>
+  <!ELEMENT GROUP (GROUP*, ROW*)>
+  <!ATTLIST GROUP GroupText CDATA #IMPLIED>
+  <!ELEMENT ROWS (ROW*)>
+  <!ELEMENT ROW EMPTY>
+  <!ATTLIST ROW Name CDATA #IMPLIED>
+  <!ATTLIST ROW Description CDATA #IMPLIED>
+  <!ATTLIST ROW Designator CDATA #IMPLIED>
+  <!ATTLIST ROW Footprint CDATA #IMPLIED>
+  <!ATTLIST ROW LibRef CDATA #IMPLIED>
+  <!ATTLIST ROW Quantity CDATA #IMPLIED>
+]>
+<GRID ExportVersion="1.0">
+  <BANDS>
+    <BAND Index="0" Caption="" />
+  </BANDS>
+  <COLUMNS>
+    <COLUMN Name="Name" Caption="Name" Index="0" BandIndex="0" RowIndex="0" ColIndex="0" Width="120" />
+    <COLUMN Name="Description" Caption="Description" Index="1" BandIndex="0" RowIndex="0" ColIndex="1" Width="120" />
+    <COLUMN Name="Designator" Caption="Designator" Index="2" BandIndex="0" RowIndex="0" ColIndex="2" Width="120" />
+    <COLUMN Name="Footprint" Caption="Footprint" Index="3" BandIndex="0" RowIndex="0" ColIndex="3" Width="120" />
+    <COLUMN Name="LibRef" Caption="LibRef" Index="4" BandIndex="0" RowIndex="0" ColIndex="4" Width="120" />
+    <COLUMN Name="Quantity" Caption="Quantity" Index="5" BandIndex="0" RowIndex="0" ColIndex="5" Width="120" />
+  </COLUMNS>
+  <ROWS>
+    <ROW Name="LTST-C191GKT" Description="LED GREEN CLEAR CHIP SMD" Designator="3V3, 5V" Footprint="FP-LTST-C191GKT-MFG" LibRef="CMP-22017-000029-1" Quantity="2" />
+    <ROW Name="LTST-C191TBKT" Description="LED BLUE CLEAR CHIP SMD" Designator="APRS TX, CAN RX, CAN TX, FLRC RX, FLRC TX, STATUS" Footprint="FP-LTST-C191TBKT-MFG" LibRef="CMP-22017-000008-1" Quantity="6" />
+    <ROW Name="73251-2120" Description="CONN SMA JACK STR 50OHM EDGE MNT" Designator="APRS, FLRC, GNSS" Footprint="FP-73251-2120-MFG" LibRef="CMP-04764-000015-1" Quantity="3" />
+    <ROW Name="MK03V79R1BAT2A" Description="" Designator="C1" Footprint="CAPC1508X91X25LL25T13" LibRef="CMP-2006-02214-1" Quantity="1" />
+    <ROW Name="06032U100GAT2A" Description="" Designator="C2, C3, C4" Footprint="CAPC1508X91X25ML25T13" LibRef="CMP-2006-04654-1" Quantity="3" />
+    <ROW Name="GRM1555C1H101JA01D" Description="Capacitor" Designator="C5" Footprint="CAPC1005X55X25ML05T10" LibRef="Capacitor" Quantity="1" />
+    <ROW Name="06035C102KAT2A" Description="General Purpose Ceramic Capacitor, 0603, 1nF, 10%, X7R, 15%, 50V" Designator="C6, C8, C9, C11, C12, C16, C18, C20, C41, C43" Footprint="FP-0603-L_1_6_0_15-W_0_81-IPC_A" LibRef="CMP-2006-04378-2" Quantity="10" />
+    <ROW Name="CC0603KRX7R9BB103" Description="CAP CER 10000PF 50V X7R 0603" Designator="C7, C10, C14, C19, C42" Footprint="FP-CC0603-DA-MFG" LibRef="CMP-2100-03600-2" Quantity="5" />
+    <ROW Name="CAP-NP-2" Description="Capacitor" Designator="C13, C15, C17, C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35, C36, C37, C38, C39, C40, C44, C45, C46, C47, C48, C49, C50, C51, C52, C53, C54, C55, C56, C57, C58, C59, C60, C61, C62, C63, C64, C65, C66, C67, C68, C69, C70, C71, C72, C73, C74, C75, C76, C77, C79, C80, C81, C82, C83, C84" Footprint="C0603" LibRef="Capacitor" Quantity="61" />
+    <ROW Name="CGA3E2C0G1H060D080AA" Description="Cap Ceramic 6pF 50V C0G 0.5pF Pad SMD 0603 +125°C Automotive T/R" Designator="C21, C22" Footprint="FP-CGA3E-0_3-0_1-MFG" LibRef="CMP-08246-001317-1" Quantity="2" />
+    <ROW Name="EEEFK1E101XP" Description="Aluminum Electrolytic Capacitor, 100 uF, +/- 20%, 25 V, 2-Pin SMD (Size Code D8), -55 to 105 degC, RoHS, Tape and Reel" Designator="C78" Footprint="PNSC-FK-V-D8_V" LibRef="CMP-2000-06206-1" Quantity="1" />
+    <ROW Name="C2012X5R1V106K125AC" Description="Multilayer Ceramic Capacitors 10μF ±10% 35V X5R SMD 0805" Designator="C85, C87" Footprint="FP-C2012-125-0_2-IPC_B" LibRef="CMP-08246-003469-1" Quantity="2" />
+    <ROW Name="VJ0603Y103KXACW1BC" Description="CAP CER 10000PF 50V X7R 0603" Designator="C86" Footprint="FP-VJ0603S-MFG" LibRef="CMP-2006-02134-2" Quantity="1" />
+    <ROW Name="D5V0M1U2S9Q-7" Description="TVS Diode (Uni-directional)" Designator="D1" Footprint="SODFL1006X40N" LibRef="D5V0M1U2S9Q-7" Quantity="1" />
+    <ROW Name="SZSM05T1G" Description="Transient Voltage Suppressor Diode Array, Dual Common Anode Diodes for ESD Protection, 3-Pin SOT-23, Pb-Free, Tape and Reel" Designator="D2, D3, D4, D5" Footprint="ONSC-SOT-23-3-318-08_V" LibRef="CMP-1061-00665-1" Quantity="4" />
+    <ROW Name="SD24C-01FTG" Description="TVS DIODE 24V 42V SOD323" Designator="D6, D7, D8, D10" Footprint="FP-SD-C-MFG" LibRef="CMP-08607-000005-1" Quantity="4" />
+    <ROW Name="BLM18PG121SN1D" Description="Chip Ferrite Bead, 0603, 120Ω @ 100MHz, 0.05Ω, 25%, 2A" Designator="FB1" Footprint="FP-BLM18-0_15-t0_8-IPC_A" LibRef="CMP-0686-00557-7" Quantity="1" />
+    <ROW Name="TPS259474LRPWR" Description="Integrated Circuit" Designator="IC1" Footprint="TPS259474LRPWR" LibRef="TPS259474LRPWR" Quantity="1" />
+    <ROW Name="JUMPER" Description="JUMPER" Designator="J1, J2, J3, J4, J5" Footprint="JUMPER" LibRef="CMP-009-00061-2" Quantity="5" />
+    <ROW Name="DM3CS-SF" Description="CONN MICRO SD CARD HINGED TYPE" Designator="J6" Footprint="FP-DM3CS-SF-MFG" LibRef="CMP-11597-000003-1" Quantity="1" />
+    <ROW Name="LQW18ANR22G00D" Description="Wire Wound RF Inductor 220nH ±2% 120mA 2.5Ω 0603 (1608)" Designator="L1" Footprint="FP-LQW18AN_00-MFG" LibRef="CMP-06042-014885-1" Quantity="1" />
+    <ROW Name="LQW18AN22NG00D" Description="Wire Wound RF Inductor 22nH ±2% 500mA 0.17Ω 0603 (1608)" Designator="L2, L5" Footprint="FP-LQW18AN_00-MFG" LibRef="CMP-06042-008865-1" Quantity="2" />
+    <ROW Name="LQW18AN39NG00D" Description="Wire Wound RF Inductor 39nH ±2% 400mA 0.26Ω 0603 (1608)" Designator="L3, L4" Footprint="FP-LQW18AN_00-MFG" LibRef="CMP-06042-008736-1" Quantity="2" />
+    <ROW Name="NEO-M8P-0-11" Description="RF RCVR GNSS/GPS 1.575GHZ 24LCC" Designator="MD1" Footprint="FP-NEO-M8P-0-11-MFG" LibRef="CMP-207130-000010-1" Quantity="1" />
+    <ROW Name="618037231421" Description="618037231421 D Sub Conn, R/A Plug, 37Pos, Dc, Solder Rohs Compliant: Yes" Designator="P1" Footprint="618037231421" LibRef="CMP-03913-122639925-1" Quantity="1" />
+    <ROW Name="Resistor 1k +/-1% 0603 100 mW" Description="Chip Resistor, 1 KOhm, +/-1%, 0.1 W, -55 to 155 degC, 0603 (1608 Metric)" Designator="R1, R2, R3, R4, R7, R8, R62" Footprint="RESC1608X55X25ML10T15" LibRef="CMP-009-00014-5" Quantity="7" />
+    <ROW Name="RES-2" Description="Resistor" Designator="R5, R6, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R46, R47, R48, R49, R52, R53, R54, R55" Footprint="R0603" LibRef="Resistor" Quantity="44" />
+    <ROW Name="0R3J" Description="Jumper 0603 (1608 Metric)" Designator="R9" Footprint="RESC0603(1608)_L" LibRef="CMP-009-00063-2" Quantity="1" />
+    <ROW Name="RES-2" Description="Resistor" Designator="R44, R45, R50, R51" Footprint="R1206" LibRef="Resistor" Quantity="4" />
+    <ROW Name="RES-2" Description="Resistor" Designator="R56, R57, R60, R61" Footprint="R0402" LibRef="Resistor" Quantity="4" />
+    <ROW Name="Resistor" Description="Resistor" Designator="R58, R59" Footprint="R0603" LibRef="CMP-009-00184-1" Quantity="2" />
+    <ROW Name="RC0603FR-1310KL" Description="Chip Resistor, 10 KOhm, +/- 1%, 0.1 W, -55 to 155 degC, 0603 (1608 Metric), RoHS, Tape and Reel" Designator="R63" Footprint="RESC1608X55X25LL10T15" LibRef="CMP-1659-00054-1" Quantity="1" />
+    <ROW Name="EVQ-PUC02K" Description="SWITCH TACTILE SPST-NO 0.05A 12V" Designator="RESET" Footprint="FP-EVQ-PUC02K-MFG" LibRef="CMP-05618-000046-1" Quantity="1" />
+    <ROW Name="FTSH-107-01-F-DV-K" Description="CONN HEADER SMD 14POS 1.27MM" Designator="SWD" Footprint="FP-FTSH-107-01-F-DV-K-MFG" LibRef="CMP-02766-001448-1" Quantity="1" />
+    <ROW Name="STM32F446VET6" Description="IC MCU 32BIT 512KB FLASH 100LQFP" Designator="U1" Footprint="FP-LQFP100-1L-MFG" LibRef="CMP-12105-000075-1" Quantity="1" />
+    <ROW Name="THVD1450DR" Description="IC TRANSCEIVER HALF 1/1 8SOIC" Designator="U2" Footprint="FP-D0008A-MFG" LibRef="CMP-04875-000017-1" Quantity="1" />
+    <ROW Name="P82B715DR" Description="I2C Bus Extender, 2 Channel Width, 3.0 to 12.0 V, -40 to 85 degC, 8-pin SOIC (D), Green (RoHS &amp; no Sb/Br)" Designator="U3" Footprint="D0008A_M" LibRef="CMP-0314-00135-2" Quantity="1" />
+    <ROW Name="TCAN1051VDQ1" Description="IC TRANSCEIVER HALF 1/1 8SOIC" Designator="U4, U6" Footprint="FP-D0008B-MFG" LibRef="CMP-04872-000087-1" Quantity="2" />
+    <ROW Name="MCP1826S-3302E/DB" Description="1000 mA, Low Voltage, Low Quiescent Current LDO Regulator, 3-Pin SOT-223, Extended Temperature" Designator="U5" Footprint="SOT-223-DB3_L" LibRef="CMP-0136-00504-1" Quantity="1" />
+    <ROW Name="Si4463-B1B-FMR" Description="High-Performance, Low-Current Transceiver, 142 to 1050 MHz, -20 to 20 dBm Output Power, -40 to 85 degC, 20-pin QFN, Tape and Reel" Designator="U7" Footprint="SLAB-QFN-20-2600x2600TP_M" LibRef="CMP-0520-00038-1" Quantity="1" />
+    <ROW Name="E28 FLRC" Description="" Designator="U8" Footprint="E28" LibRef="E282G4T27S" Quantity="1" />
+    <ROW Name="ADS1258IPHPREP" Description="IC ADC 24BIT SIGMA-DELTA 48HTQFP" Designator="U9" Footprint="FP-PHP0048C-MFG" LibRef="CMP-0003-00761-2" Quantity="1" />
+    <ROW Name="MCP651ST-E/OT" Description="None" Designator="U10, U12, U13, U14, U16" Footprint="SOT-23-OT5_L" LibRef="CMP-0187-00767-2" Quantity="5" />
+    <ROW Name="MS561101BA03-50" Description="Barometric Pressure Sensor, with Stainless Steel Cap, 1.8 to 3.6 V, -45 to 85 degC, 8-Pin QFN, RoHS, Tape and Reel" Designator="U11" Footprint="MSI-MS561101BA03-50-8_V" LibRef="CMP-2000-05251-1" Quantity="1" />
+    <ROW Name="LT3092ETS8#TRPBF" Description="200 mA Two-Terminal Programmable Current Source, 0.3 mA Isupply, 8-pin SOT23 (TS8-8), -40 to 125 degC, Pb-Free, Tape and Reel" Designator="U15" Footprint="LT-TS8-8-TSOT-23_V" LibRef="CMP-0472-00072-1" Quantity="1" />
+    <ROW Name="ISM330BX" Description="INEMO INERTIAL MODULE: ALWAYS-ON" Designator="U17" Footprint="FP-LGA-14L-DM00249496-MFG" LibRef="CMP-12177-000014-1" Quantity="1" />
+    <ROW Name="LT1634BCMS8-2.5#PBF" Description="IC VREF SHUNT 0.05% 8MSOP" Designator="U18" Footprint="FP-MS8-8-05-08-1660-IPC_B" LibRef="CMP-09137-000027-1" Quantity="1" />
+    <ROW Name="MCP1826S-5002E/DB" Description="1000 mA, Low Voltage, Low Quiescent Current LDO Regulator, 3-Pin SOT-223, Extended Temperature" Designator="U19" Footprint="SOT-223-DB3_N" LibRef="CMP-0136-00491-1" Quantity="1" />
+    <ROW Name="TL750L12CD" Description="Single Output LDO, 150 mA, Fixed 12 V Output, 13 to 26 V Input, with Low IQ, 8-pin SOIC (D), 0 to 125 degC, Green (RoHS &amp; no Sb/Br)" Designator="U20" Footprint="D0008A_M" LibRef="CMP-0394-00071-2" Quantity="1" />
+    <ROW Name="TPS7A4101DGNR" Description="Single Output LDO, 50 mA, Adjustable 1.175 to 48 V Output, 7 to 50 V Input, 8-pin MSOP (DGN), -40 to 125 degC, Green (RoHS &amp; no Sb/Br)" Designator="U21" Footprint="DGN0008B_M" LibRef="CMP-0394-01264-2" Quantity="1" />
+    <ROW Name="67503-1020" Description="USB, MINI, SMD, RA KME04-USBMU03A01" Designator="uBlox USB" Footprint="MOLX-67503-1020_V" LibRef="CMP-0411-00002-1" Quantity="1" />
+    <ROW Name="ECS-TXO-25CSMV-AC-260-AY-TR" Description="Crystal or Oscillator" Designator="Y1" Footprint="ECSTXO25CSMVAC260AYTR" LibRef="ECS-TXO-25CSMV-AC-260-AY-TR" Quantity="1" />
+    <ROW Name="ABS07-120-32.768KHZ-T" Description="CRYSTAL 32.7680KHZ 6PF SMD" Designator="Y2" Footprint="FP-ABS07-120-MFG" LibRef="CMP-2000-07587-2" Quantity="1" />
+    <ROW Name="ABS07-32.768KHZ-T" Description="Crystal 32.768kHz ±20ppm (Tol) 12.5pF FUND 70kΩ 2-Pin CSMD T/R" Designator="Y3" Footprint="FP-ABS07-MFG" LibRef="CMP-0447-00001-4" Quantity="1" />
+    <ROW Name="830055663" Description="830055663 WE-XTAL Quartz Crystal" Designator="Y4" Footprint="WE-XTAL_CFPX-104" LibRef="CMP-03913-116855688-1" Quantity="1" />
+  </ROWS>
+</GRID>
