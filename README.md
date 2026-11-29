@@ -21,7 +21,10 @@ The server and the app each have their own `.env` (never committed), made from t
 - `app/.env` from `app/env.example`: the same `ELE_CLIENT_KEY`, and `ELE_SERVER_URL` (the default server). Both
   are compiled in by `build.sh` / `build.ps1` and can be changed in the app's Settings.
 
-All other settings are in `server/config.json` and `app/assets/config.json`.
+All other settings are in `server/config.json` and `app/assets/config.json`. The app config has public
+placeholders for the defaults (`default_server_url` `127.0.0.1:8420`, `default_client_key` `12345`), used only
+when the build has no `app/.env`. The server reads `ELE_CLIENT_KEY` only from `.env` (it warns at start if
+that key is still the placeholder `12345`).
 
 ## Server
 Development:
