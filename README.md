@@ -57,7 +57,8 @@ cd app
 ./build.sh --release [apk,windows,linux] [--version 1.2.0]   # a release
 ```
 `--release` sets the version in `app/pubspec.yaml` (`--version`, or else the minor version +1: 0.1.3 -> 0.2.0; the
-build number always +1). `app/` must be committed first (except `pubspec.yaml`), so the tag matches what was built;
+build number always +1) and the same version as `app_version` in `app/assets/config.json`, shown at the bottom of
+Settings through `app_info` ("AGH SpaceSystems · ELE app" / "v1.0.4"). `app/` must be committed first (except `pubspec.yaml`), so the tag matches what was built;
 `--allow-dirty` skips that check. Then it builds the platforms (default: apk + this host's desktop, on Windows also
 linux when WSL has Flutter in `~/flutter`) into `release/` (ignored by git), commits the version bump in `app/` and
 the new `app` pointer in the main repo as `v<version>`, and tags that commit `v<version>` (annotated). Nothing is

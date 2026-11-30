@@ -13,9 +13,9 @@ nothing reads them.
 | Item | Done |
 |---|---|
 | A colour per tag | `tagColor(name)`: a stable hash of the tag name picks from `theme.tag_palette` (14 colours, may repeat); replaces the per-kind `theme.tag_colors` |
-| Filter bar | the drop-down is gone. The filter button shows a bar at the top of the document list: one row per kind (Project, PCB), each a horizontally scrollable row of tags (tap to select: filled with a check mark) with its own clear button. The search field moved from the app bar into the page, below the filter bar |
+| Filter bar | the drop-down is gone. The filter button shows a bar at the top of the document list: the tag kinds (Project, PCB) side by side, each with its own clear button (and the number selected) and a vertical list of its tags, one per line, scrollable above `browser.filter_list_height` (168 px); tap a tag to select it (filled, with a check mark). First built as one horizontal tag row per kind, changed after review. The search field moved from the app bar into the page, below the filter bar |
 | Component index | the bar entry "Component viewer" is now "Component index" |
-| Scroll hint on wide tables | `HScrollShadows` (`app/lib/widgets/scroll_shadows.dart`): a horizontal scroll view with an inner shadow on each side where content is hidden; used for the document table and the filter rows |
+| Scroll hint on wide tables | `ScrollShadows` (`app/lib/widgets/scroll_shadows.dart`): a scroll view (horizontal or vertical) with an inner shadow on each side where content is hidden; used for the document table and the filter lists |
 | Scrollable main page | the tool rows still share the height (3:2) while they fit; each row keeps at least `home_min_row_height_px` (150, a single-card row 1.3x) and the page scrolls |
 
 ## Checks
@@ -52,11 +52,9 @@ After review, `versions/app_icon_v12.svg` (now `app_icon.svg` and `app_icon_fore
   launcher mask would cut off the outer pins at 1.2x.
 - `versions/app_icon_v13_small.svg` (= `app_icon_small.svg`): the inverted design for small sizes. The icon has
   the shape of the main icon's chip, scaled so that the pins reach the icon edges, with a transparent background
-  (not a rounded square): a dark blue body with the same corner ratio, slightly lighter blue pins (`#272C48`, so the
-  outline also shows on dark taskbars) and a white rocket and orbit arc (thicker; a dark gap around the rocket).
-  A light-blue glow (`#AEB8FF`, the outline widened by 7 px, blurred by 14 px, 70 % opacity) runs along the chip
-  outline so it shows on dark backgrounds; the chip is drawn at 900 of 1024 px to leave room for it.
-  iOS icons may not be transparent, so there the small design sits on `#10121F` (the glow keeps the outline visible).
+  (not a rounded square): a dark blue body with the same corner ratio, pins and a white rocket and orbit arc (thicker; a dark gap around the rocket).
+  After review: no glow, white pins, and the chip at the full icon size (the pins reach the edges). iOS icons
+  may not be transparent, so there the small design sits on `#10121F`.
 - `app/tool/icons.py` applies them by size:
   1. renders the SVGs (headless Chrome) and makes `app_icon_256.png`;
   2. runs `flutter_launcher_icons`;
@@ -66,3 +64,12 @@ After review, `versions/app_icon_v12.svg` (now `app_icon.svg` and `app_icon_fore
      64 px from the small design, plus 128 and 256 px from the full one.
 
   The adaptive layers keep the full design.
+
+## Purchase lists: project tag, sort by document date
+- Purchase lists can carry project tags (`tag_kinds` project, pcb, purchase): they appear in the upload and edit
+  pages, on the cards and in the filter panel (generic, from the document type).
+- Sort "Document date" (for types with a `document_date` field, i.e. purchase lists). The dates are kept as written
+  on the invoice, so the server parses them (`parse_date`: `2026-11-17`, `17.11.2026` / `17-11-26` / `17/11/2026`,
+  `27-MAR-26`, `27 March 2026`) and sorts in Python; documents without a readable date come last in both orders.
+- Checks: `tests/test_plan12.py` (date formats, both orders, project filter on purchase lists); web build at 400 px:
+  the filter panel, a purchase list with a project tag, and the sort in both orders.
